@@ -1,133 +1,598 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <meta name="description" content="School of Computers, IPS Academy Incubation Course. Pitch your idea, get seed funding, and build your startup.">
-  <title>SOC Incubation Course | IPS Academy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#071426;--panel:#0d2038;--panel2:#102943;--text:#eef6ff;--muted:#a8bad0;--cyan:#55e6df;--blue:#7ba8ff;--line:rgba(190,220,255,.14);--gold:#f7c66a}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    .nav{position:sticky;top:0;z-index:20;background:rgba(7,20,38,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .navin{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;letter-spacing:.2px}
-    .brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#071426;display:grid;place-items:center;font-weight:800}
-    .links{display:flex;gap:22px;align-items:center;font-size:13px;color:var(--muted)}.links a:hover{color:var(--cyan)}
-    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px}
-    .hero{position:relative;overflow:hidden;padding:105px 0 90px;background:radial-gradient(ellipse at 80% 10%,rgba(85,230,223,.16),transparent 38%),radial-gradient(ellipse at 10% 70%,rgba(123,168,255,.13),transparent 38%)}
-    .hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent)}
-    .hero-content{position:relative;z-index:1;max-width:780px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid rgba(85,230,223,.3);border-radius:99px;color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
-    h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.12;margin:0}h1{font-size:clamp(42px,7vw,76px);letter-spacing:-2.8px;margin:24px 0}h1 span{color:var(--cyan)}.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:650px}
-    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s}.primary{background:var(--cyan);color:#061728}.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px #55e6df33}.secondary{border:1px solid var(--line);background:#ffffff08}.secondary:hover{border-color:var(--cyan)}
-    .hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:50px;color:var(--muted);font-size:13px}.hero-meta b{color:var(--text);display:block;font-size:15px}
-    section{padding:82px 0}.section-head{max-width:680px;margin-bottom:34px}.kicker{color:var(--cyan);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}.section-head h2{font-size:clamp(30px,4vw,44px);margin:12px 0}.section-head p{color:var(--muted);margin:0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,var(--panel),#0a1a2e);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:180px}.card .num{font-family:"Space Grotesk";font-size:13px;color:var(--cyan);font-weight:700}.card h3{font-size:20px;margin:15px 0 9px}.card p{margin:0;color:var(--muted);font-size:14px}.icon{width:42px;height:42px;border-radius:13px;background:#55e6df18;color:var(--cyan);display:grid;place-items:center;font-size:19px}
-    .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}.feature{border-radius:22px;padding:30px;background:linear-gradient(135deg,#102d49,#0b1c31);border:1px solid var(--line)}.feature h3{font-size:25px;margin:14px 0}.feature p{color:var(--muted)}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:12px;color:var(--muted);margin:4px 4px 0 0}
-    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{border-top:2px solid var(--cyan);background:var(--panel);padding:18px 15px;border-radius:0 0 14px 14px}.step b{font-family:"Space Grotesk";font-size:13px;color:var(--cyan)}.step h3{font-size:17px;margin:10px 0}.step p{font-size:13px;color:var(--muted);margin:0}
-    .pitch-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pitch{display:flex;gap:15px;align-items:center;padding:16px;border:1px solid var(--line);background:#ffffff05;border-radius:14px}.pitch strong{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#55e6df18;color:var(--cyan);display:grid;place-items:center;font-family:"Space Grotesk"}.pitch span{font-weight:600}
-    .highlight{background:linear-gradient(110deg,#0d2b43,#10233d);border:1px solid rgba(85,230,223,.25);border-radius:24px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:30px}.highlight h2{font-size:clamp(28px,4vw,42px);margin:10px 0}.highlight p{color:var(--muted);max-width:600px;margin:0}
-    .contact{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.contact strong{display:block;font-size:20px}.contact small{color:var(--muted)}
-    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .qrbox{display:flex;align-items:center;gap:15px;border:1px dashed rgba(85,230,223,.35);border-radius:16px;padding:13px 16px;background:#07142688}.qrbox img{width:84px;height:84px;background:white;padding:5px;border-radius:8px}.qrbox small{display:block;color:var(--muted);max-width:150px}
-    @media(max-width:850px){.links{display:none;position:absolute;top:74px;left:0;right:0;background:#091a2d;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:580px){.hero{padding:78px 0 65px}section{padding:62px 0}.grid,.split,.pitch-list{grid-template-columns:1fr}.highlight{padding:27px;display:block}.qrbox{margin-top:24px}.steps{grid-template-columns:1fr 1fr}.hero-meta{gap:18px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC Incubation Course | IPS Academy</title>
+<meta name="description" content="School of Computers, IPS Academy Incubation Course. Pitch your idea, get seed funding, and build your startup.">
+<meta name="theme-color" content="#071426">
+<meta property="og:title" content="SOC Incubation Course | IPS Academy">
+<meta property="og:description" content="Pitch your idea. Build your startup. Seed-funding support for selected student ideas at the School of Computers, IPS Academy.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --navy:#071426; --navy2:#0e2240; --blue:#3d5a99; --amber:#fca311; --amber2:#ffb83d;
+  --teal:#2a9d8f; --coral:#e76f51;
+  --bg:#f5f7fb; --surface:#ffffff; --surface2:#eef2f9; --text:#14213d; --muted:#56637d; --border:#dbe2ef;
+  --shadow:0 10px 30px rgba(20,33,61,.08);
+  --radius:18px;
+  --head:'Sora','Segoe UI',system-ui,sans-serif; --body:'Inter','Segoe UI',system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#071426; --surface:#0e2240; --surface2:#122a4d; --text:#eef2fb; --muted:#a9b6cf; --border:#1f3a68;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+.hero-art svg{width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head);line-height:1.2;letter-spacing:-.02em}
+.container{width:min(1140px,92%);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:#14213d;padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(7,20,38,.92);backdrop-filter:blur(12px);box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;color:#fff;letter-spacing:.02em}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--amber);color:#14213d;display:grid;place-items:center;font-size:16px}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.08em;color:#b9c6e0;text-transform:uppercase;margin-top:-2px}
+.links{display:flex;align-items:center;gap:6px}
+.links a{color:#dbe5f8;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover,.links a.active{background:rgba(255,255,255,.12);color:#fff}
+.links a.cta{background:var(--amber);color:#14213d;font-weight:600}
+.links a.cta:hover{background:var(--amber2)}
+.tools{display:flex;gap:8px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-size:15px;display:none;place-items:center}
+.icon-btn.show{display:grid}
+#menuBtn{display:none}
+
+/* Hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#1b3d75 0%,transparent 60%),linear-gradient(160deg,var(--navy),#0b1d3a 70%);color:#fff;padding:150px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000 30%,transparent 90%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(252,163,17,.14);border:1px solid rgba(252,163,17,.4);color:#ffd28a;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(36px,5.4vw,60px);margin:18px 0;font-weight:800}
+.hero h1 span{color:var(--amber)}
+.hero p.lead{color:#c4d0e8;font-size:18px;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:15px;border:2px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--amber);color:#14213d;box-shadow:0 10px 24px rgba(252,163,17,.3)}
+.btn.primary:hover{background:var(--amber2)}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.hero-art{position:relative;width:100%;max-width:460px;margin-inline:auto;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.stats{position:relative;margin-top:-46px;z-index:5}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.stat{padding:24px 22px;display:flex;gap:14px;align-items:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:0}
+.stat i{width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--amber);display:grid;place-items:center;font-size:18px;flex:none}
+.stat b{display:block;font-family:var(--head);font-size:17px}
+.stat span{color:var(--muted);font-size:13.5px}
+
+/* Sections */
+section{padding:96px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:17px}
+.alt{background:var(--surface2)}
+.dark-sec{background:var(--navy);color:#fff}
+.dark-sec .sec-head p{color:#b6c4de}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--amber)}
+.ic{width:52px;height:52px;border-radius:16px;background:var(--navy);color:var(--amber);display:grid;place-items:center;font-size:20px;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+.hod{display:flex;gap:20px;align-items:flex-start}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--coral));display:grid;place-items:center;color:#14213d;font-size:34px;flex:none}
+.hod h4{font-family:var(--head);font-size:22px}
+.hod .role{color:var(--blue);font-weight:600;font-size:14px;margin-bottom:10px}
+:root[data-theme="dark"] .hod .role{color:#8fb0f0}
+
+/* Steps */
+.steps{counter-reset:s}
+.step .num{font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.14em;color:var(--amber);margin-bottom:12px}
+
+/* Pitch points */
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.point{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;transition:background .25s,transform .25s}
+.point:hover{background:rgba(252,163,17,.12);transform:translateY(-4px)}
+.point b{display:block;font-family:var(--head);color:var(--amber);font-size:26px;margin-bottom:6px}
+.point span{font-weight:600}
+
+/* Funding */
+.fund-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.note{margin-top:26px;display:flex;gap:12px;align-items:flex-start;background:rgba(252,163,17,.12);border:1px solid rgba(252,163,17,.45);border-radius:14px;padding:16px 18px;color:var(--text);font-size:14.5px}
+.note i{color:var(--amber);margin-top:4px}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.timeline::before{content:"";position:absolute;left:8%;right:8%;top:30px;height:3px;background:linear-gradient(90deg,var(--amber),var(--blue));opacity:.5}
+.t{position:relative;text-align:center;padding:0 6px}
+.t .dot{width:60px;height:60px;border-radius:50%;background:var(--navy);color:var(--amber);font-family:var(--head);font-weight:800;font-size:20px;display:grid;place-items:center;margin:0 auto 16px;border:4px solid var(--bg);position:relative}
+.alt .t .dot{border-color:var(--surface2)}
+.t h3{font-size:16.5px;margin-bottom:6px}
+.t p{color:var(--muted);font-size:14px}
+.managed{margin-top:36px;text-align:center;color:var(--muted);font-weight:500}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0 22px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\f067";font-family:"Font Awesome 6 Free";font-weight:900;font-size:13px;color:var(--amber);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:18px;font-size:15.5px}
+
+/* Contact */
+.contact-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
+form.card{padding:32px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:13px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(252,163,17,.2)}
+textarea{resize:vertical;min-height:130px}
+.field{margin-bottom:16px}
+.form-note{font-size:13px;color:var(--muted);margin-top:12px}
+#status{margin-top:14px;font-size:14.5px;font-weight:500;min-height:22px}
+#status.err{color:var(--coral)} #status.ok{color:var(--teal)}
+.side{display:grid;gap:18px}
+.contact-card .line{display:flex;gap:14px;align-items:center;margin-top:14px}
+.contact-card .line i{width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--amber);display:grid;place-items:center;flex:none}
+.contact-card .line small{display:block;color:var(--muted);font-size:12.5px}
+.contact-card .line b{font-size:15px;word-break:break-all}
+.qr{text-align:center}
+.qr img{width:170px;height:170px;margin:12px auto;border-radius:14px;background:#fff;padding:8px;border:1px solid var(--border)}
+.copy-btn{background:none;border:1.5px solid var(--border);color:var(--text);padding:8px 14px;border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.copy-btn:hover{border-color:var(--amber)}
+
+footer{background:var(--navy);color:#b6c4de;padding:40px 0;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot b{color:#fff;font-family:var(--head)}
+.to-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:14px;background:var(--amber);color:#14213d;border:0;cursor:pointer;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-grid,.about-grid,.contact-wrap{grid-template-columns:1fr}
+  .hero-art{max-width:340px;order:-1}
+  .hero{padding-top:120px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .grid3,.fund-flow{grid-template-columns:1fr 1fr}
+  .points{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr;gap:28px}
+  .timeline::before{display:none}
+  .t{display:grid;grid-template-columns:60px 1fr;gap:16px;text-align:left;align-items:center}
+  .t .dot{margin:0}
+  #menuBtn{display:grid}
+  .links{position:fixed;inset:72px 0 auto 0;background:rgba(7,20,38,.98);flex-direction:column;align-items:stretch;padding:14px 4%;gap:4px;transform:translateY(-130%);transition:transform .3s;max-height:calc(100vh - 72px);overflow:auto}
+  .links.open{transform:none}
+  .links a{padding:14px 16px;font-size:16px}
+}
+@media (max-width:620px){
+  section{padding:70px 0}
+  .grid3,.grid2,.fund-flow,.points,.row{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--border)}
+  .stat:last-child{border-bottom:0}
+  .hod{flex-direction:column}
+}
+</style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin">
-  <a class="brand" href="#home"><span class="brandmark">SOC</span><span>SOC <span style="color:var(--cyan)">INCUBATION</span></span></a>
-  <nav class="links" id="navlinks"><a href="#about">About</a><a href="#journey">The Journey</a><a href="#pitch">Pitch Points</a><a href="#funding">Funding</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-  <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu ☰</button>
-</div></header>
-<main id="home">
-  <section class="hero"><div class="wrap hero-content">
-    <div class="eyebrow">✦ School of Computers · IPS Academy</div>
-    <h1>Pitch your idea.<br><span>Build your startup.</span></h1>
-    <p class="lead">Have an idea worth solving? Turn it into a real venture with guidance, structured mentoring and seed-funding support for selected student ideas.</p>
-    <div class="actions"><a class="btn primary" href="#process">Explore the process ↗</a><a class="btn secondary" href="#pitch">Prepare your pitch</a></div>
-    <div class="hero-meta"><div><b>Student-led</b>Ideas into ventures</div><div><b>Faculty guided</b>Mentoring & review</div><div><b>Milestone based</b>Seed funding support</div></div>
-  </div></section>
+<a class="skip" href="#main">Skip to content</a>
 
-  <section id="about"><div class="wrap">
-    <div class="section-head"><div class="kicker">01 / About the course</div><h2>From a campus idea to a real venture.</h2><p>The Incubation Course is run under the guidance of the School of Computers, IPS Academy. The goal is to help students transform useful ideas into working businesses.</p></div>
-    <div class="split">
-      <article class="feature"><div class="icon">✦</div><h3>Guided by our HOD</h3><p><strong style="color:var(--text)">Maneesh Pundilik</strong><br>Head of Department, School of Computers</p><p>The course runs under his guidance with the goal of turning student ideas into real ventures backed by college seed funding.</p></article>
-      <article class="feature"><div class="icon">◎</div><h3>Who can participate?</h3><p>Open to every School of Computers student who has a problem worth solving.</p><div><span class="tag">Problem-solvers</span><span class="tag">Curious builders</span><span class="tag">Committed teams</span></div></article>
+<header id="top">
+  <div class="container nav">
+    <a href="#home" class="brand" aria-label="SOC Incubation home">
+      <span class="logo"><i class="fa-solid fa-rocket"></i></span>
+      <span>SOC INCUBATION<small>IPS Academy</small></span>
+    </a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#journey">The Journey</a>
+      <a href="#pitch">Pitch Points</a>
+      <a href="#funding">Funding</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="cta">Contact / Apply</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn show" id="themeBtn" aria-label="Toggle light and dark theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
-  </div></section>
+  </div>
+</header>
 
-  <section id="journey" style="background:#091a2d"><div class="wrap">
-    <div class="section-head"><div class="kicker">02 / The idea</div><h2>Three steps. One opportunity.</h2><p>Bring a problem, develop a solution and build a venture around it.</p></div>
-    <div class="grid">
-      <article class="card"><div class="num">STEP 01</div><h3>You bring an idea</h3><p>Identify a real problem that you want to solve with technology.</p></article>
-      <article class="card"><div class="num">STEP 02</div><h3>College seed money</h3><p>Selected ideas receive seed-funding support to get started.</p></article>
-      <article class="card"><div class="num">STEP 03</div><h3>Idea becomes a venture</h3><p>Build, test and grow your own startup with guidance.</p></article>
-    </div>
-  </div></section>
-
-  <section id="pitch"><div class="wrap">
-    <div class="section-head"><div class="kicker">03 / Your pitch</div><h2>Seven points. One winning pitch.</h2><p>Prepare your presentation with your team around these seven points.</p></div>
-    <div class="pitch-list">
-      <div class="pitch"><strong>01</strong><span>Name of Company</span></div><div class="pitch"><strong>02</strong><span>Strength of Members</span></div>
-      <div class="pitch"><strong>03</strong><span>Technology</span></div><div class="pitch"><strong>04</strong><span>Product Marketing</span></div>
-      <div class="pitch"><strong>05</strong><span>Revenue Generation</span></div><div class="pitch"><strong>06</strong><span>Return of Seed Amount</span></div>
-      <div class="pitch"><strong>07</strong><span>Risk Factors</span></div>
-    </div>
-  </div></section>
-
-  <section style="background:#091a2d"><div class="wrap">
-    <div class="section-head"><div class="kicker">04 / Build your plan</div><h2>What your team should bring.</h2></div>
-    <div class="grid">
-      <article class="card"><div class="icon">⌘</div><h3>Company identity</h3><p>Choose a short, memorable company name, write a one-line tagline, define the problem and identify your target users.</p></article>
-      <article class="card"><div class="icon">◈</div><h3>Team strengths</h3><p>Show who builds the product, who designs it, who understands the business and who leads the team and pitch.</p></article>
-      <article class="card"><div class="icon">⌁</div><h3>Technology</h3><p>Explain the technology behind your product. Tech-driven ideas across domains are welcome.</p><div><span class="tag">AI / ML</span><span class="tag">Web & Mobile</span><span class="tag">IoT</span><span class="tag">Cybersecurity</span><span class="tag">FinTech</span><span class="tag">Cloud</span></div></article>
-      <article class="card"><div class="icon">↗</div><h3>Product marketing</h3><p>Reach customers through social media, campus events, partnerships with clubs and live product demonstrations.</p></article>
-      <article class="card"><div class="icon">₹</div><h3>Revenue generation</h3><p>Explain how your idea earns: subscription, commission, advertising or direct product sales.</p></article>
-      <article class="card"><div class="icon">⛨</div><h3>Risk management</h3><p>Test with real users, define team roles, track staged funding and begin with a small working version.</p></article>
-    </div>
-  </div></section>
-
-  <section id="funding"><div class="wrap">
-    <div class="section-head"><div class="kicker">05 / Seed funding</div><h2>Support that moves with your progress.</h2><p>The course describes a staged funding and return approach.</p></div>
-    <div class="split">
-      <article class="feature"><div class="icon">◷</div><h3>Staged release</h3><p>Funds are given in steps as your idea reaches milestones.</p></article>
-      <article class="feature"><div class="icon">↻</div><h3>Earn, then return</h3><p>Return begins only once your venture starts earning. Returned money supports the next batch of student ideas.</p></article>
-    </div>
-    <p style="color:var(--muted);font-size:13px;margin-top:15px">Funding selection, amount, milestones and repayment terms are subject to the institute's process and confirmation.</p>
-  </div></section>
-
-  <section id="process" style="background:#091a2d"><div class="wrap">
-    <div class="section-head"><div class="kicker">06 / How it is managed</div><h2>Your path from registration to mentoring.</h2><p>Managed by the School of Computers, IPS Academy.</p></div>
-    <div class="steps">
-      <div class="step"><b>01</b><h3>Register</h3><p>Form your team and sign up.</p></div>
-      <div class="step"><b>02</b><h3>Submit idea</h3><p>Share your idea in short.</p></div>
-      <div class="step"><b>03</b><h3>Screening & pitch</h3><p>Selected ideas pitch to a panel.</p></div>
-      <div class="step"><b>04</b><h3>Seed funding</h3><p>Selected teams receive funds.</p></div>
-      <div class="step"><b>05</b><h3>Mentoring & review</h3><p>Faculty guide your progress.</p></div>
-    </div>
-  </div></section>
-
-  <section id="contact"><div class="wrap">
-    <div class="highlight">
-      <div><div class="kicker">Your idea. Our support.</div><h2>Ready to pitch?</h2><p>Register your interest and prepare your idea with your team. For questions, contact the Department Representative.</p>
-        <div class="contact" style="margin-top:22px"><div><strong>Prasandeep</strong><small>Department Representative · School of Computers</small></div></div>
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home" style="padding-bottom:110px">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill"><i class="fa-solid fa-star"></i> School of Computers &middot; IPS Academy</span>
+      <h1>Pitch your idea.<br><span>Build your startup.</span></h1>
+      <p class="lead">Have an idea worth solving? Turn it into a real venture with guidance, structured mentoring and seed-funding support for selected student ideas.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact"><i class="fa-solid fa-paper-plane"></i> Register your interest</a>
+        <a class="btn ghost" href="#process">Explore the process <i class="fa-solid fa-arrow-right"></i></a>
       </div>
-      <div class="qrbox"><img id="siteQR" alt="QR code for this website"><div><b>Scan to visit</b><small>Share this QR code with SOC students once the website is live.</small></div></div>
     </div>
-  </div></section>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="260" cy="270" r="215" fill="#1F3A68" opacity="0.55"/>
+        <polygon points="70,74 75,86 87,90 75,94 70,106 65,94 53,90 65,86" fill="#FCA311"/>
+        <circle cx="450" cy="300" r="5" fill="#fff"/><circle cx="40" cy="260" r="4" fill="#fff"/><circle cx="300" cy="40" r="5" fill="#fff"/><circle cx="480" cy="170" r="4" fill="#FCA311"/>
+        <path d="M240,230 Q300,190 345,150" stroke="#FCA311" stroke-width="5" fill="none" stroke-dasharray="4 14" stroke-linecap="round"/>
+        <rect x="60" y="352" width="400" height="30" rx="12" fill="#8D99AE"/><rect x="190" y="352" width="140" height="10" rx="5" fill="#C9D1E0"/>
+        <rect x="100" y="170" width="320" height="188" rx="14" fill="#1F3A68" stroke="#CADCFC" stroke-width="8"/>
+        <rect x="124" y="196" width="96" height="11" rx="5" fill="#FCA311"/><rect x="124" y="218" width="150" height="11" rx="5" fill="#2A9D8F"/>
+        <rect x="146" y="240" width="112" height="11" rx="5" fill="#fff" opacity=".85"/><rect x="146" y="262" width="74" height="11" rx="5" fill="#FCA311"/>
+        <rect x="124" y="284" width="132" height="11" rx="5" fill="#2A9D8F"/><rect x="124" y="306" width="62" height="11" rx="5" fill="#fff" opacity=".85"/>
+        <rect x="300" y="290" width="16" height="30" rx="3" fill="#2A9D8F"/><rect x="324" y="268" width="16" height="52" rx="3" fill="#3D5A99"/>
+        <rect x="348" y="244" width="16" height="76" rx="3" fill="#FCA311"/><rect x="372" y="214" width="16" height="106" rx="3" fill="#E76F51"/>
+        <g transform="translate(385,120) rotate(35) scale(.95)">
+          <path d="M-12,56 Q0,118 12,56 Z" fill="#FCA311"/><path d="M-6,56 Q0,88 6,56 Z" fill="#E76F51"/>
+          <path d="M-20,18 L-42,60 L-14,46 Z" fill="#E76F51"/><path d="M20,18 L42,60 L14,46 Z" fill="#E76F51"/>
+          <path d="M0,-72 C30,-42 30,20 19,56 L-19,56 C-30,20 -30,-42 0,-72 Z" fill="#fff"/>
+          <path d="M0,-72 C13,-60 19,-48 23,-36 L-23,-36 C-19,-48 -13,-60 0,-72 Z" fill="#E76F51"/>
+          <circle cx="0" cy="-8" r="12" fill="#3D5A99" stroke="#CADCFC" stroke-width="5"/>
+          <rect x="-19" y="50" width="38" height="9" rx="4" fill="#8D99AE"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><i class="fa-solid fa-users"></i><div><b>Student-led</b><span>Ideas into ventures</span></div></div>
+      <div class="stat"><i class="fa-solid fa-chalkboard-user"></i><div><b>Faculty guided</b><span>Mentoring &amp; review</span></div></div>
+      <div class="stat"><i class="fa-solid fa-coins"></i><div><b>Milestone based</b><span>Seed funding support</span></div></div>
+      <div class="stat"><i class="fa-solid fa-list-check"></i><div><b>7 pitch points</b><span>One winning pitch</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">01 &middot; About the course</span>
+      <h2>From a campus idea to a real venture.</h2>
+      <p>The Incubation Course is run under the guidance of the School of Computers, IPS Academy. The goal is to help students transform useful ideas into working businesses.</p>
+    </div>
+    <div class="about-grid">
+      <div class="card reveal">
+        <div class="hod">
+          <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+          <div>
+            <h4>Maneesh Pundilik</h4>
+            <div class="role">Head of Department, School of Computers</div>
+            <p>The course runs under his guidance with the goal of turning student ideas into real ventures backed by college seed funding.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Who can participate?</h3>
+        <p>Open to every School of Computers student who has a problem worth solving.</p>
+        <div class="chips"><span class="chip">Problem-solvers</span><span class="chip">Curious builders</span><span class="chip">Committed teams</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 &middot; The idea</span>
+      <h2>Three steps. One opportunity.</h2>
+      <p>Bring a problem, develop a solution and build a venture around it.</p>
+    </div>
+    <div class="grid3">
+      <div class="card step reveal"><div class="num">STEP 01</div><div class="ic"><i class="fa-solid fa-lightbulb"></i></div><h3>You bring an idea</h3><p>Identify a real problem that you want to solve with technology.</p></div>
+      <div class="card step reveal"><div class="num">STEP 02</div><div class="ic"><i class="fa-solid fa-coins"></i></div><h3>College seed money</h3><p>Selected ideas receive seed-funding support to get started.</p></div>
+      <div class="card step reveal"><div class="num">STEP 03</div><div class="ic"><i class="fa-solid fa-rocket"></i></div><h3>Idea becomes a venture</h3><p>Build, test and grow your own startup with guidance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PITCH -->
+<section id="pitch" class="dark-sec">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">03 &middot; Your pitch</span>
+      <h2>Seven points. One winning pitch.</h2>
+      <p>Prepare your presentation with your team around these seven points.</p>
+    </div>
+    <div class="points">
+      <div class="point reveal"><b>01</b><span>Name of Company</span></div>
+      <div class="point reveal"><b>02</b><span>Strength of Members</span></div>
+      <div class="point reveal"><b>03</b><span>Technology</span></div>
+      <div class="point reveal"><b>04</b><span>Product Marketing</span></div>
+      <div class="point reveal"><b>05</b><span>Revenue Generation</span></div>
+      <div class="point reveal"><b>06</b><span>Return of Seed Amount</span></div>
+      <div class="point reveal"><b>07</b><span>Risk Factors</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section id="plan">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">04 &middot; Build your plan</span>
+      <h2>What your team should bring.</h2>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-tag"></i></div><h3>Company identity</h3><p>Choose a short, memorable company name, write a one-line tagline, define the problem and identify your target users.</p></div>
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-people-group"></i></div><h3>Team strengths</h3><p>Show who builds the product, who designs it, who understands the business and who leads the team and pitch.</p></div>
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-microchip"></i></div><h3>Technology</h3><p>Explain the technology behind your product. Tech-driven ideas across domains are welcome.</p>
+        <div class="chips"><span class="chip">AI / ML</span><span class="chip">Web &amp; Mobile</span><span class="chip">IoT</span><span class="chip">Cybersecurity</span><span class="chip">FinTech</span><span class="chip">Cloud</span></div></div>
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-bullhorn"></i></div><h3>Product marketing</h3><p>Reach customers through social media, campus events, partnerships with clubs and live product demonstrations.</p></div>
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-indian-rupee-sign"></i></div><h3>Revenue generation</h3><p>Explain how your idea earns: subscription, commission, advertising or direct product sales.</p></div>
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-shield-halved"></i></div><h3>Risk management</h3><p>Test with real users, define team roles, track staged funding and begin with a small working version.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDING -->
+<section id="funding" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">05 &middot; Seed funding</span>
+      <h2>Support that moves with your progress.</h2>
+      <p>The course describes a staged funding and return approach.</p>
+    </div>
+    <div class="fund-flow">
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-bars-progress"></i></div><h3>Staged release</h3><p>Funds are given in steps as your idea reaches milestones.</p></div>
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-rotate"></i></div><h3>Earn, then return</h3><p>Return begins only once your venture starts earning.</p></div>
+      <div class="card reveal"><div class="ic"><i class="fa-solid fa-seedling"></i></div><h3>Next batch</h3><p>Returned money supports the next batch of student ideas.</p></div>
+    </div>
+    <div class="note reveal"><i class="fa-solid fa-circle-info"></i><span>Funding selection, amount, milestones and repayment terms are subject to the institute's process and confirmation.</span></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="sec-head reveal" style="margin-inline:auto;text-align:center">
+      <span class="eyebrow">06 &middot; How it is managed</span>
+      <h2>Your path from registration to mentoring.</h2>
+    </div>
+    <div class="timeline">
+      <div class="t reveal"><div class="dot">1</div><div><h3>Register</h3><p>Form your team and sign up.</p></div></div>
+      <div class="t reveal"><div class="dot">2</div><div><h3>Submit idea</h3><p>Share your idea in short.</p></div></div>
+      <div class="t reveal"><div class="dot">3</div><div><h3>Screening &amp; pitch</h3><p>Selected ideas pitch to a panel.</p></div></div>
+      <div class="t reveal"><div class="dot">4</div><div><h3>Seed funding</h3><p>Selected teams receive funds.</p></div></div>
+      <div class="t reveal"><div class="dot">5</div><div><h3>Mentoring &amp; review</h3><p>Faculty guide your progress.</p></div></div>
+    </div>
+    <p class="managed reveal">Managed by the School of Computers, IPS Academy.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="container">
+    <div class="sec-head reveal" style="margin-inline:auto;text-align:center">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Who can join the Incubation Course?</summary><p>Every School of Computers student who has a problem worth solving can take part, alone or with a team.</p></details>
+      <details><summary>Do I need a business background?</summary><p>Not necessarily. A good mix of technology, design and business skills in your team helps, so bring friends with different strengths.</p></details>
+      <details><summary>What do I need to present?</summary><p>Seven points: company name, strength of members, technology, product marketing, revenue generation, return of seed amount and risk factors.</p></details>
+      <details><summary>How does seed funding work?</summary><p>Funds are released in stages as milestones are met, and return begins only once the venture starts earning. Final terms are decided by the institute.</p></details>
+      <details><summary>What are the dates and the last date to apply?</summary><p>These will be confirmed by the department. Use the contact form below and the Department Representative will get back to you.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Your idea. Our support.</span>
+      <h2>Ready to pitch?</h2>
+      <p>Register your interest or ask a question. Fill the form and your message goes directly to us.</p>
+    </div>
+    <div class="contact-wrap">
+      <form class="card reveal" id="contactForm" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Your email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="course">Course &amp; year</label><input id="course" name="course" placeholder="e.g. BCA, 2nd year"></div>
+          <div class="field"><label for="team">Team name / size</label><input id="team" name="team" placeholder="Optional"></div>
+        </div>
+        <div class="field">
+          <label for="type">I want to</label>
+          <select id="type" name="type">
+            <option>Register my interest</option>
+            <option>Submit my idea</option>
+            <option>Ask a question</option>
+            <option>Find team members</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">Message / idea in short *</label><textarea id="msg" name="msg" required placeholder="Tell us about your idea or question"></textarea></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+        <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+        <p class="form-note">Your message goes straight to the Department Representative. Reply will come on the email you enter above.</p>
+        <button class="copy-btn" type="button" id="copyBtn" style="margin-top:10px"><i class="fa-regular fa-copy"></i> Copy details (backup)</button>
+        <div id="status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="side">
+        <div class="card contact-card reveal">
+          <h3>Department Representative</h3>
+          <div class="line"><i class="fa-solid fa-user"></i><div><small>Contact person</small><b>Prasandeep</b></div></div>
+          <div class="line"><i class="fa-solid fa-building-columns"></i><div><small>Department</small><b>School of Computers, IPS Academy</b></div></div>
+          <div class="line" id="emailLine"><i class="fa-solid fa-envelope"></i><div><small>Email</small><b id="emailText"></b></div></div>
+        </div>
+        <div class="card qr reveal">
+          <h3>Scan to visit</h3>
+          <img id="qrImg" alt="QR code for this website" width="170" height="170">
+          <button class="copy-btn" type="button" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share this page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> School of Computers · IPS Academy</span><span>Incubation Course · Student ideas into ventures</span></div></footer>
+
+<footer>
+  <div class="container foot">
+    <div><b>School of Computers &middot; IPS Academy</b><br>Incubation Course &middot; Student ideas into ventures</div>
+    <div>&copy; <span id="yr"></span> SOC IPS Academy</div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
 <script>
-  const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navlinks');
-  menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-  document.getElementById('year').textContent=new Date().getFullYear();
-  // QR code is generated from the current deployed website address.
-  const pageURL=window.location.href.split('#')[0];
-  document.getElementById('siteQR').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(pageURL);
+/* ====== SET THIS ONE LINE: the email that should receive messages ====== */
+const CONTACT_EMAIL = "prasandeeprana@gmail.com";
+/* ======================================================================= */
+
+const $ = s => document.querySelector(s);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Theme */
+const root = document.documentElement;
+try { const t = localStorage.getItem("soc-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+$("#themeBtn").addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("soc-theme", next); } catch (e) {}
+});
+
+/* Header + back-to-top + active link */
+const header = $("header"), toTop = $("#toTop");
+const sections = [...document.querySelectorAll("main section[id]")];
+const navLinks = [...document.querySelectorAll(".links a:not(.cta)")];
+function onScroll() {
+  header.classList.toggle("scrolled", scrollY > 30);
+  toTop.classList.toggle("show", scrollY > 600);
+  let cur = "";
+  sections.forEach(s => { if (scrollY + 120 >= s.offsetTop) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+/* Mobile menu */
+const links = $("#links"), menuBtn = $("#menuBtn");
+menuBtn.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.querySelector("i").className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+});
+links.addEventListener("click", e => { if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); menuBtn.querySelector("i").className = "fa-solid fa-bars"; } });
+
+/* Reveal on scroll */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else { document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")); }
+
+/* QR + share */
+const pageUrl = location.href.split("#")[0];
+$("#qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=4&data=" + encodeURIComponent(pageUrl);
+$("#shareBtn").addEventListener("click", async () => {
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, url: pageUrl });
+    else { await navigator.clipboard.writeText(pageUrl); setStatus("Link copied.", "ok"); }
+  } catch (e) {}
+});
+
+/* Contact */
+const statusEl = $("#status");
+function setStatus(msg, cls) { statusEl.textContent = msg; statusEl.className = cls || ""; }
+if (CONTACT_EMAIL) { $("#emailText").textContent = CONTACT_EMAIL; }
+else { $("#emailLine").style.display = "none"; }
+
+function buildMessage() {
+  const f = $("#contactForm");
+  const v = n => (f.elements[n].value || "").trim();
+  const subject = "Incubation Course: " + v("type") + " - " + v("name");
+  const body = [
+    "Name: " + v("name"), "Email: " + v("email"),
+    "Course & year: " + (v("course") || "-"), "Team: " + (v("team") || "-"),
+    "Request: " + v("type"), "", "Message:", v("msg"), "", "Sent from " + pageUrl
+  ].join("\n");
+  return { subject, body };
+}
+function valid() {
+  const f = $("#contactForm");
+  if (!f.elements.name.value.trim() || !f.elements.msg.value.trim()) { setStatus("Please fill your name and message.", "err"); return false; }
+  if (!/^\S+@\S+\.\S+$/.test(f.elements.email.value.trim())) { setStatus("Please enter a valid email address.", "err"); return false; }
+  return true;
+}
+$("#contactForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.elements._honey.value) return;           // spam trap
+  if (!valid()) return;
+  if (!CONTACT_EMAIL) { setStatus("The receiving email is not set yet.", "err"); return; }
+  const v = n => (f.elements[n].value || "").trim();
+  const btn = f.querySelector('button[type="submit"]');
+  btn.disabled = true; setStatus("Sending your message...", "");
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: v("name"), email: v("email"), course_year: v("course"), team: v("team"),
+        request: v("type"), message: v("msg"),
+        _subject: "Incubation Course: " + v("type") + " - " + v("name"),
+        _replyto: v("email"), _template: "table", _captcha: "false"
+      })
+    });
+    const data = await res.json();
+    if (res.ok && String(data.success) === "true") {
+      f.reset();
+      setStatus("Message sent. We will reply on your email soon.", "ok");
+    } else { throw new Error(data.message || "send failed"); }
+  } catch (err) {
+    setStatus("Could not send right now. Opening your email app instead.", "err");
+    const { subject, body } = buildMessage();
+    setTimeout(() => { location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body); }, 1200);
+  } finally { btn.disabled = false; }
+});
+$("#copyBtn").addEventListener("click", async () => {
+  if (!valid()) return;
+  const { subject, body } = buildMessage();
+  try { await navigator.clipboard.writeText("Subject: " + subject + "\n\n" + body); setStatus("Details copied. Paste them in an email.", "ok"); }
+  catch (e) { setStatus("Could not copy. Please select and copy the text manually.", "err"); }
+});
 </script>
-</body></html>
+</body>
+</html>
